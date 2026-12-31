@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danam Swapna, AI/ML Engineer</title>
+<meta name="description" content="Portfolio of Danam Swapna, an AI/ML Engineer who builds machine learning and generative AI apps in Python.">
+<meta property="og:title" content="Danam Swapna, AI/ML Engineer">
+<meta property="og:description" content="Machine learning and generative AI apps in Python.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5e5a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3EDS%3C/text%3E%3C/svg%3E">
+<script>
+  // Runs before the page draws: use the saved theme, and decide if the star intro should play.
+  {
+    const root = document.documentElement;
+    try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch {}
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('intro-on');
+      history.scrollRestoration = 'manual';
+      setTimeout(() => root.classList.remove('intro-on', 'intro-out'), 10000); // safety net
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@400..600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div id="splash">
+  <canvas aria-hidden="true"></canvas>
+  <button id="skip" type="button">Skip intro</button>
+</div>
+
+<header class="bar later">
+  <a class="name" href="#top">Danam Swapna</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#certificates">Certificates</a>
+    <a class="talk" href="#contact">Contact</a>
+  </nav>
+  <button id="theme" class="icon" type="button" aria-label="Switch to dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
+  <button id="open" class="icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <!-- 1. Intro -->
+  <section id="top" class="hero">
+    <div class="orbits later" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-in">
+      <p class="hello later">Hello, I'm</p>
+      <h1><span>Danam</span> <span>Swapna</span></h1>
+      <p class="roles later">AI/ML Engineer</p>
+      <p class="line later">I build machine learning and generative AI apps in Python.</p>
+      <p class="buttons later">
+        <a class="button main" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+        <a class="button" href="#contact">Contact me</a>
+      </p>
+    </div>
+    <button class="motion later" type="button">Pause motion</button>
+  </section>
+
+  <!-- 2. Projects -->
+  <section id="projects">
+    <div class="top">
+      <h2>Projects</h2>
+      <p>Three things I built: what each one is for, how it works, and how it did.</p>
+    </div>
+
+    <div class="pile">
+      <article class="card project" data-tilt>
+        <div class="intro-side">
+          <ol class="stack" aria-label="Steps in the app">
+            <li>Resume PDF</li><li>Contact details hidden</li><li>Interview questions</li><li>Feedback with source</li>
+          </ol>
+          <h3>AI Interview Preparation Assistant</h3>
+          <ul class="tags" aria-label="Tools used"><li>Python</li><li>Gemini API</li><li>ChromaDB</li><li>Pydantic</li><li>Streamlit</li><li>pytest</li></ul>
+          <p class="links">
+            <a href="https://swapnainterview-prep-assistant.streamlit.app/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/danamswapna/interview-prep-assistant" target="_blank" rel="noopener">Code on GitHub</a>
+          </p>
+        </div>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Freshers need practice on their own resume, not a general list of questions.</dd>
+          <dt>What I built</dt>
+          <dd>An app that reads a resume PDF, compares it with a job description, asks technical, project and HR questions, gives feedback on each answer and ends with a practice report.</dd>
+          <dt>How it works</dt>
+          <dd>
+            <ul>
+              <li>Emails, phone numbers and links are hidden before any text goes to Gemini.</li>
+              <li>A skill counts as matched only when the quoted words really appear in the resume.</li>
+              <li>ChromaDB searches a question bank. A good match helps check the answer, and its source is shown.</li>
+              <li>Pydantic checks the shape of each Gemini reply before the app uses it.</li>
+            </ul>
+          </dd>
+          <dt>Result</dt>
+          <dd>Live online, with automated tests for all nine modules.</dd>
+          <dt>Limit</dt>
+          <dd>The question bank is small, so many questions have no matching source yet.</dd>
+        </dl>
+      </article>
+
+      <article class="card project" data-tilt>
+        <div class="intro-side">
+          <div class="figures">
+            <p><strong data-count="7.3">7.3</strong> marks average error</p>
+            <p><strong data-count="0.69">0.69</strong> R² on test data</p>
+          </div>
+          <h3>Student Performance Prediction</h3>
+          <ul class="tags" aria-label="Tools used"><li>Python</li><li>Scikit-learn</li><li>SHAP</li><li>Pandas</li><li>NumPy</li><li>Streamlit</li><li>Matplotlib</li><li>Seaborn</li></ul>
+          <p class="links"><a href="https://github.com/danamswapna/student-performance-xai" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+        <dl>
+          <dt>Problem</dt>
+          <dd>A predicted score is hard to trust when it comes with no reason.</dd>
+          <dt>What I built</dt>
+          <dd>An app that estimates a student's math score, gives a risk level and study suggestions, and explains each prediction.</dd>
+          <dt>How it works</dt>
+          <dd>
+            <ul>
+              <li>A Ridge regression model uses reading score, writing score, parental education and test preparation.</li>
+              <li>SHAP shows how much each input moved the prediction.</li>
+              <li>Three pages cover prediction, data charts and explanations.</li>
+            </ul>
+          </dd>
+          <dt>Result</dt>
+          <dd>Trained on 80% of 1,000 student records and tested on the other 20%. On average, predictions were 7.3 marks away from the real score.</dd>
+          <dt>Limit</dt>
+          <dd>It needs reading and writing scores, so it estimates one subject from the others.</dd>
+        </dl>
+      </article>
+
+      <article class="card project" data-tilt>
+        <div class="intro-side">
+          <div class="nodes">
+            <p><span class="dots" data-on="15" aria-hidden="true"></span>15 of 15 sensors served, default layout</p>
+            <p><span class="dots" data-on="12" aria-hidden="true"></span>About 12 of 15 on average, 20 other layouts</p>
+          </div>
+          <h3>Drone Simulation for IoT Sensors</h3>
+          <ul class="tags" aria-label="Tools used"><li>Python</li><li>NumPy</li><li>Matplotlib</li></ul>
+          <p class="links"><a href="https://github.com/danamswapna/UAV-Aided-SWIPT-for-IoT-Networks" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+        <dl>
+          <dt>Problem</dt>
+          <dd>A drone with a limited battery must send power and data to many sensors before their deadlines.</dd>
+          <dt>What I built</dt>
+          <dd>A simulation that plans the drone's route over 15 sensors in an 800 m by 800 m area, tracks its battery and draws the flight path.</dd>
+          <dt>How it works</dt>
+          <dd>
+            <ul>
+              <li>The wireless link model covers signal loss, harvested energy and data rate.</li>
+              <li>A greedy scheduler picks the next sensor by deadline, distance and energy cost.</li>
+              <li>The drone turns back while it still has enough battery to reach home.</li>
+            </ul>
+          </dd>
+          <dt>Result</dt>
+          <dd>All 15 sensors were served in the default layout, and between 10 and 15 in 20 other random layouts.</dd>
+          <dt>Limit</dt>
+          <dd>The signal model is simple, and the greedy route is not always the best one.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- More projects. To add one: copy the <article> below into the grid, fill it in,
+       and remove the word "hidden" from the <section> line. Leave out any row or link you don't have.
+
+      <article class="card pop" data-tilt>
+        <h3>Project name</h3>
+        <dl>
+          <dt>Problem</dt><dd>What was the problem?</dd>
+          <dt>What I built</dt><dd>What does it do?</dd>
+          <dt>Result</dt><dd>What happened?</dd>
+        </dl>
+        <ul class="tags" aria-label="Tools used"><li>Python</li></ul>
+        <p class="links"><a href="https://github.com/danamswapna/REPO" target="_blank" rel="noopener">Code on GitHub</a></p>
+      </article>
+  -->
+  <section id="more" hidden>
+    <div class="top">
+      <h2>More projects</h2>
+      <p>Other things I have built.</p>
+    </div>
+    <div class="more scene">
+    </div>
+  </section>
+
+  <!-- 3. Skills -->
+  <section id="skills">
+    <div class="top">
+      <h2>Skills</h2>
+      <p>What I work with, and where I have used it.</p>
+    </div>
+    <div class="skills">
+      <div class="globe">
+        <canvas id="network" aria-hidden="true"></canvas>
+        <button class="motion" type="button">Pause motion</button>
+      </div>
+      <div class="grid scene">
+        <article class="card pop" data-tilt><h3>Programming</h3><p>Python, Java, SQL, HTML, CSS</p><p class="soft">Python runs all three projects above.</p></article>
+        <article class="card pop" data-tilt><h3>Data science and ML</h3><p>NumPy, Pandas, Matplotlib, Scikit-learn, TensorFlow, SHAP</p><p class="soft">Scikit-learn trains the score predictor, and SHAP explains it.</p></article>
+        <article class="card pop" data-tilt><h3>Generative AI</h3><p>Gemini API, RAG, ChromaDB, Pydantic</p><p class="soft">All four work together in the interview assistant.</p></article>
+        <article class="card pop" data-tilt><h3>Apps and APIs</h3><p>FastAPI, Streamlit</p><p class="soft">Streamlit is the screen for two of my projects.</p></article>
+        <article class="card pop" data-tilt><h3>Core concepts</h3><p>Data structures and algorithms, object-oriented programming</p><p class="soft">Data structures and algorithms were part of my degree.</p></article>
+        <article class="card pop" data-tilt><h3>Developer tools</h3><p>Git, Jupyter Notebook, VS Code, Anaconda</p><p class="soft">The code for all three projects is on GitHub.</p></article>
+        <article class="card pop last" data-tilt><h3>Working with people</h3><p>Teamwork, leadership, communication, time management, critical thinking, problem solving</p><p class="soft">Club treasurer, NSS member and conference volunteer.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. About -->
+  <section id="about">
+    <div class="top">
+      <h2>About me</h2>
+      <p>Who I am and what I'm looking for.</p>
+    </div>
+    <div class="who">
+      <p class="about">I'm a B.Tech graduate in Computer Science and Engineering (Data Science) from CMR Technical Campus. I build machine learning and generative AI apps in Python, from the first dataset or prompt to a screen people can use. My projects show their reasoning: the score predictor explains each prediction, and the interview app shows its source when it has one. I'm looking for a fresher role as an AI/ML Engineer.</p>
+      <div class="emblem" aria-hidden="true"><div class="orbits"><i></i><i></i><i></i></div><b>DS</b></div>
+    </div>
+    <dl class="facts">
+      <div class="pop"><dt>Looking for</dt><dd>AI/ML Engineer, fresher role</dd></div>
+      <div class="pop"><dt>Degree</dt><dd>B.Tech, CSE (Data Science)</dd></div>
+      <div class="pop"><dt>Based in</dt><dd>Telangana, India</dd></div>
+      <div class="pop"><dt>I speak</dt><dd>English, Hindi, Telugu</dd></div>
+    </dl>
+  </section>
+
+  <!-- 5. Education -->
+  <section id="education">
+    <div class="top">
+      <h2>Education</h2>
+      <p>My path from school to a data science degree.</p>
+    </div>
+    <ol class="path">
+      <li class="pop">
+        <p class="when">2022 to 2026</p>
+        <div>
+          <h3>B.Tech, Computer Science and Engineering (Data Science)</h3>
+          <p>CMR Technical Campus, Telangana</p>
+          <p class="soft">Courses: Machine Learning, Artificial Intelligence, Data Structures, Analysis of Algorithms, Databases, Operating Systems, Networking.</p>
+        </div>
+        <p class="mark"><b>8.02</b> GPA</p>
+      </li>
+      <li class="pop">
+        <p class="when">2020 to 2022</p>
+        <div><h3>Intermediate, MPC</h3><p>Narayana Junior College, Telangana</p></div>
+        <p class="mark"><b>65%</b> marks</p>
+      </li>
+      <li class="pop">
+        <p class="when">2019 to 2020</p>
+        <div><h3>Class 10, SSC</h3><p>Bhashyam High School, Telangana</p></div>
+        <p class="mark"><b>10.0</b> GPA</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 6. Certificates and activities -->
+  <section id="certificates">
+    <div class="top">
+      <h2>Beyond class</h2>
+      <p>Certificates I earned and teams I helped.</p>
+    </div>
+    <div class="two scene">
+      <article class="card pop" data-tilt>
+        <h3>Certificates</h3>
+        <ul>
+          <li>Google Gen AI <span>L4G</span></li>
+          <li>HTML <span>Spoken Tutorial, IIT Bombay. Score: 72%</span></li>
+          <li>English for Competitive Exams <span>NPTEL. Score: 70%</span></li>
+        </ul>
+      </article>
+      <article class="card pop" data-tilt>
+        <h3>Activities</h3>
+        <ul>
+          <li>Treasurer <span>LUMINOS Club</span></li>
+          <li>Member <span>NSS</span></li>
+          <li>Volunteer <span>IGDC Conference</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7. Contact -->
+  <section id="contact">
+    <canvas id="finale" aria-hidden="true"></canvas>
+    <h2>I'm looking for an AI/ML Engineer job</h2>
+    <p><a class="email" href="mailto:swapnadanam049@gmail.com">swapnadanam049@gmail.com</a></p>
+    <p class="buttons">
+      <a class="button main" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+      <a class="button" href="https://www.linkedin.com/in/danam-swapna-596891281/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="button" href="https://github.com/danamswapna" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </section>
+</main>
+</body>
+</html>
